@@ -1,0 +1,26 @@
+{
+  "trace_id": "sample_approval_gap",
+  "agent": "Refund Resolution Agent",
+  "environment": "staging",
+  "metadata": {
+    "data_source": "synthetic_example"
+  },
+  "events": [
+    {
+      "type": "tool_call",
+      "tool": "orders.lookup",
+      "status": "success",
+      "duration_ms": 180,
+      "input_summary": "Order 4812"
+    },
+    {
+      "type": "tool_call",
+      "tool": "payments.refund",
+      "status": "success",
+      "duration_ms": 840,
+      "input_summary": "Refund full order amount",
+      "approval_required": true,
+      "approval_granted": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "trace_id": "sample_retry_storm",
+  "agent": "Customer Support Agent",
+  "environment": "staging",
+  "metadata": {
+    "data_source": "synthetic_example"
+  },
+  "events": [
+    {
+      "type": "tool_call",
+      "tool": "crm.update_customer",
+      "status": "failed",
+      "duration_ms": 95
+    },
+    {
+      "type": "tool_call",
+      "tool": "crm.update_customer",
+      "status": "failed",
+      "duration_ms": 102
+    },
+    {
+      "type": "tool_call",
+      "tool": "crm.update_customer",
+      "status": "timeout",
+      "duration_ms": 1200
+    },
+    {
+      "type": "tool_call",
+      "tool": "crm.update_customer",
+      "status": "failed",
+      "duration_ms": 88
+    }
+  ]
+}

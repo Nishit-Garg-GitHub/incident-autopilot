@@ -1,0 +1,22 @@
+{
+  "trace_id": "sample_latency",
+  "agent": "Research Agent",
+  "environment": "staging",
+  "metadata": {
+    "data_source": "synthetic_example"
+  },
+  "events": [
+    {
+      "type": "tool_call",
+      "tool": "search.web",
+      "status": "success",
+      "duration_ms": 10400
+    },
+    {
+      "type": "tool_call",
+      "tool": "docs.fetch",
+      "status": "success",
+      "duration_ms": 4200
+    }
+  ]
+}
