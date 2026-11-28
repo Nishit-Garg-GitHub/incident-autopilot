@@ -1,0 +1,36 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      ENVIRONMENT: development
+      IA_AUTO_TRAIN: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pip check
+      - run: python -m pytest -q
+        working-directory: backend
+      - run: python -m compileall -q backend/app sdk
+      - run: node --check backend/frontend/app.js && node --check backend/frontend/advanced.js && node --check backend/frontend/workspace.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/smoke_browser.py
+      - run: docker build -f backend/Dockerfile -t incident-autopilot:ci .
+      - run: |
+          docker run -d --name incident-ci -p 127.0.0.1:8019:8010 -e ENVIRONMENT=development incident-autopilot:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8019/api/ready && exit 0; sleep 2; done
+          docker logs incident-ci
+          exit 1
+      - if: always()
+        run: docker rm -f incident-ci || true
